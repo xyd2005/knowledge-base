@@ -13,7 +13,7 @@ import { renderOgImage } from './lib/og'
 // ======================= 常改的设置 =======================
 const SITE = {
   title: '知识库',
-  description: '算法、Agent、计算机基础的学习笔记',
+  description: '算法与 Agent 学习笔记、项目复盘',
   // 部署后改成你的网址，例如 https://zhangsan.github.io
   url: 'https://xyd2005.github.io',
   // 仓库名，前后都要有 /。如果仓库名是 用户名.github.io，这里改成 '/'

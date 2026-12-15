@@ -35,7 +35,6 @@
 | ---- | ---- |
 | `content/algorithms/` | 算法（按 图论 / DP / ... 分子目录） |
 | `content/agent/` | Agent 相关 |
-| `content/cs-basics/` | 计算机基础 |
 | `content/projects/` | 项目复盘 |
 | `content/templates/` | 笔记模板（不会发布） |
 | `content/private/` | 草稿（不会发布，也不进 git） |
