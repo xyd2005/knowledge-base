@@ -1,0 +1,136 @@
+/* ========== 字体 ========== */
+:root {
+  /* 想换回系统黑体，把第一项删掉即可 */
+  --vp-font-family-base: 'LXGW WenKai Screen', 'PingFang SC', 'Microsoft YaHei', ui-sans-serif, system-ui,
+    sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+.vp-doc {
+  font-size: 17px;
+  line-height: 1.85;
+}
+.vp-doc p,
+.vp-doc li {
+  letter-spacing: 0.01em;
+}
+/* 文楷偏细，标题加粗一点更醒目 */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.VPHero .name,
+.VPHero .text {
+  font-weight: 700;
+}
+
+/* ========== 首页 ========== */
+:root {
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #5672cd 20%, #a879e6);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #5672cd60 50%, #a879e660 50%);
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+/* ========== Obsidian callout（一句话、自测题等） ========== */
+.callout {
+  --c: var(--vp-c-indigo-1);
+  --c-soft: var(--vp-c-indigo-soft);
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-left: 4px solid var(--c);
+  background: var(--c-soft);
+}
+.callout[data-callout='tip'],
+.callout[data-callout='hint'],
+.callout[data-callout='important'],
+.callout[data-callout='success'],
+.callout[data-callout='check'],
+.callout[data-callout='done'] {
+  --c: var(--vp-c-green-1);
+  --c-soft: var(--vp-c-green-soft);
+}
+.callout[data-callout='question'],
+.callout[data-callout='help'],
+.callout[data-callout='faq'],
+.callout[data-callout='warning'],
+.callout[data-callout='caution'],
+.callout[data-callout='attention'] {
+  --c: var(--vp-c-yellow-1);
+  --c-soft: var(--vp-c-yellow-soft);
+}
+.callout[data-callout='danger'],
+.callout[data-callout='error'],
+.callout[data-callout='failure'],
+.callout[data-callout='fail'],
+.callout[data-callout='missing'],
+.callout[data-callout='bug'] {
+  --c: var(--vp-c-red-1);
+  --c-soft: var(--vp-c-red-soft);
+}
+.callout[data-callout='example'] {
+  --c: var(--vp-c-purple-1);
+  --c-soft: var(--vp-c-purple-soft);
+}
+.callout[data-callout='quote'],
+.callout[data-callout='cite'] {
+  --c: var(--vp-c-text-2);
+  --c-soft: var(--vp-c-default-soft);
+}
+
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--c);
+}
+.callout-title-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.callout-content {
+  margin-top: 6px;
+}
+.vp-doc .callout-content > :first-child {
+  margin-top: 0;
+}
+.vp-doc .callout-content > :last-child {
+  margin-bottom: 0;
+}
+.vp-doc .callout-content p {
+  margin: 8px 0;
+}
+
+/* 可折叠的 callout：自测题，先回答再展开 */
+details.callout > summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+details.callout > summary::-webkit-details-marker {
+  display: none;
+}
+.callout-fold {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s;
+}
+details.callout[open] > summary .callout-fold {
+  transform: rotate(45deg);
+}
+details.callout:not([open]) {
+  padding-bottom: 12px;
+}
+
+/* ========== 双链 ========== */
+.vp-doc .wikilink-missing {
+  color: var(--vp-c-text-3);
+  border-bottom: 1px dashed var(--vp-c-text-3);
+  cursor: help;
+}
