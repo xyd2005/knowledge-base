@@ -1,4 +1,5 @@
 ---
+description: 图论 · 动态规划 · 贪心
 order: 1
 title: 算法
 ---

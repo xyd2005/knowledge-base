@@ -1,4 +1,5 @@
 ---
+description: ReAct · Tool Use · Memory · RAG
 order: 2
 title: Agent
 ---

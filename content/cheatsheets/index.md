@@ -1,4 +1,6 @@
 ---
+description: 一页纸总结一个领域
+home: false
 order: 5
 title: 速查表
 ---
