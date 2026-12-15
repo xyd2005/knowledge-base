@@ -4,3 +4,13 @@ node_modules
 .vitepress/dist
 content/.obsidian/workspace*.json
 content/private/
+
+# Obsidian 插件（data.json 里可能有 API Key，绝不上传）和插件生成的文件
+content/.obsidian/plugins/
+content/.obsidian/appearance.json
+content/.obsidian/community-plugins.json
+content/.copilot/
+content/.agents/
+content/copilot/
+# 如果把整个项目文件夹当成了 Obsidian 仓库，会生成这个
+/.obsidian/

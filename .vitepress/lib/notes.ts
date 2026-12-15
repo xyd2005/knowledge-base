@@ -8,7 +8,7 @@ import matter from 'gray-matter'
 export const SRC_DIR = fileURLToPath(new URL('../../content', import.meta.url))
 
 // 这些文件夹不会被发布
-export const IGNORED_DIRS = ['templates', 'private', 'public']
+export const IGNORED_DIRS = ['templates', 'private', 'public', 'copilot']
 
 export interface Note {
   /** 相对 content/ 的路径，例如 algorithms/graph/Dijkstra.md */

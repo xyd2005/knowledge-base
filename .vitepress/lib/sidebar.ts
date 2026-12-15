@@ -40,7 +40,8 @@ function toItems(dir: Dir, depth: number): DefaultTheme.SidebarItem[] {
         text: dirMeta(d).title,
         link: d.index?.route,
         collapsed: items.length ? depth > 0 : undefined,
-        items: items.length ? items : undefined,
+        // 一级分类即使还没有笔记也保持为分组，字号才和其他一级分类一致
+        items: items.length || depth === 0 ? items : undefined,
       }
     }),
     ...[...dir.files].sort(byOrder).map((f) => ({ text: f.title, link: f.route })),

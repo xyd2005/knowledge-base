@@ -124,3 +124,8 @@ details.callout:not([open]) {
   border-bottom: 1px dashed var(--vp-c-text-3);
   cursor: help;
 }
+
+/* ========== 侧边栏：一级分类稍大一点，和下级区分 ========== */
+.VPSidebarItem.level-0 > .item .text {
+  font-size: 15px;
+}
