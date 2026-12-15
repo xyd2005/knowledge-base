@@ -17,18 +17,72 @@
 /* 文楷偏细，标题加粗一点更醒目 */
 .vp-doc h1,
 .vp-doc h2,
-.vp-doc h3,
-.VPHero .name,
-.VPHero .text {
+.vp-doc h3 {
   font-weight: 700;
 }
 
-/* ========== 首页 ========== */
+/* ========== 首页与顶栏：无衬线字体，留白、单色 ========== */
+.VPHome,
+.VPNav {
+  font-family: 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #5672cd 20%, #a879e6);
-  --vp-home-hero-image-background-image: linear-gradient(-45deg, #5672cd60 50%, #a879e660 50%);
-  --vp-home-hero-image-filter: blur(56px);
+  --vp-home-hero-name-color: var(--vp-c-text-1);
+}
+
+.VPHome .VPHero {
+  padding-top: 120px !important;
+  padding-bottom: 72px !important;
+}
+.VPHome .VPHero .name {
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.VPHome .VPHero .tagline {
+  margin-top: 20px;
+  font-size: 20px;
+  color: var(--vp-c-text-2);
+}
+@media (min-width: 960px) {
+  .VPHome .VPHero .name {
+    font-size: 80px;
+  }
+}
+
+/* 黑白按钮 */
+.VPHome .VPButton.brand {
+  border-color: var(--vp-c-text-1);
+  color: var(--vp-c-bg);
+  background-color: var(--vp-c-text-1);
+}
+.VPHome .VPButton.brand:hover {
+  opacity: 0.85;
+}
+
+/* 卡片：透明底 + 细边框 */
+.VPHome .VPFeature {
+  background: transparent;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.VPHome .VPFeature.link:hover {
+  border-color: var(--vp-c-text-3);
+  transform: translateY(-2px);
+}
+.VPHome .VPFeature .title {
+  font-size: 17px;
+  font-weight: 600;
+}
+.VPHome .VPFeature .details {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.VPHome .VPFeature .link-text-value {
+  color: var(--vp-c-text-2);
 }
 
 /* ========== Obsidian callout（一句话、自测题等） ========== */

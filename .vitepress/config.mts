@@ -12,7 +12,7 @@ import { renderOgImage } from './lib/og'
 
 // ======================= 常改的设置 =======================
 const SITE = {
-  title: '我的知识库',
+  title: '知识库',
   description: '算法、Agent、计算机基础的学习笔记',
   // 部署后改成你的网址，例如 https://zhangsan.github.io
   url: 'https://xyd2005.github.io',
@@ -87,7 +87,6 @@ export default withMermaid(
       sidebarMenuLabel: '目录',
       returnToTopLabel: '回到顶部',
       notFound: { title: '页面不存在', quote: '可能还没写，或者还是草稿。', linkText: '回到首页' },
-      footer: { message: '学过的，都能找回来。' },
       search: {
         provider: 'local',
         options: {
