@@ -3,7 +3,6 @@
     path { fill: none; stroke: #1b1b1f; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
     @media (prefers-color-scheme: dark) { path { stroke: #f2f2f2; } }
   </style>
-  <!-- 摊开的书：两页弧线 + 中缝 -->
-  <path d="M32 18C26 13 16 12 8 14V50C16 48 26 49 32 54C38 49 48 48 56 50V14C48 12 38 13 32 18Z" />
-  <path d="M32 18V54" />
+  <!-- 字母 K（Knowledge），线条字标 -->
+  <path d="M22 14V50M44 14L22 34M30 27L46 50" />
 </svg>
