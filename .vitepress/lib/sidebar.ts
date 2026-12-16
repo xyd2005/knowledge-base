@@ -39,7 +39,8 @@ function toItems(dir: Dir, depth: number): DefaultTheme.SidebarItem[] {
       return {
         text: dirMeta(d).title,
         link: d.index?.route,
-        collapsed: items.length ? depth > 0 : undefined,
+        // 默认收起；当前页面所在的章节会自动展开
+        collapsed: items.length ? true : undefined,
         // 一级分类即使还没有笔记也保持为分组，字号才和其他一级分类一致
         items: items.length || depth === 0 ? items : undefined,
       }
