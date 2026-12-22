@@ -5,7 +5,7 @@ import { defineConfig, type HeadConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import callouts from 'markdown-it-obsidian-callouts'
 import matter from 'gray-matter'
-import { scanNotes, SRC_DIR, IGNORED_DIRS, type Note } from './lib/notes'
+import { scanNotes, toPublishedPath, SRC_DIR, IGNORED_DIRS, type Note } from './lib/notes'
 import { buildSidebar, buildNav } from './lib/sidebar'
 import { wikilinks } from './lib/wikilinks'
 import { renderOgImage } from './lib/og'
@@ -54,6 +54,7 @@ export default withMermaid(
     description: SITE.description,
     base: SITE.base,
     srcDir: 'content',
+    rewrites: toPublishedPath,
     // 不发布：模板、草稿文件夹、以及 frontmatter 里写了 draft: true 的笔记
     srcExclude: [
       ...IGNORED_DIRS.map((d) => `${d}/**`),
@@ -116,7 +117,7 @@ export default withMermaid(
 
     // 没写 description 的笔记，用"一句话"作为页面描述
     transformPageData(pageData) {
-      const note = byRel.get(pageData.relativePath)
+      const note = byRel.get(pageData.filePath)
       if (note && !pageData.frontmatter.description) pageData.description = note.summary
       // 正文没有一级标题时，由主题在页面顶部显示 title 和标签
       if (note && !note.hasH1 && pageData.frontmatter.layout !== 'home') pageData.frontmatter.autoTitle = true
@@ -124,7 +125,7 @@ export default withMermaid(
 
     // 分享卡片的 meta 标签
     transformHead({ pageData }) {
-      const note = byRel.get(pageData.relativePath)
+      const note = byRel.get(pageData.filePath)
       if (!note) return
       const image = SITE.url + SITE.base + encodeURI(ogPath(note.route))
       return [

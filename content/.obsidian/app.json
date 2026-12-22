@@ -2,5 +2,11 @@
   "newLinkFormat": "shortest",
   "useMarkdownLinks": false,
   "attachmentFolderPath": "public/attachments",
-  "newFileLocation": "current"
+  "newFileLocation": "current",
+  "userIgnoreFilters": [
+    "private/copilot/",
+    "templates/",
+    "public/",
+    "/^(?:index\\.md|AGENTS\\.md|[^/]+\\.base|private/README\\.md)$/"
+  ]
 }

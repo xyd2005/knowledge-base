@@ -11,7 +11,7 @@ export const SRC_DIR = fileURLToPath(new URL('../../content', import.meta.url))
 export const IGNORED_DIRS = ['templates', 'private', 'public', 'copilot']
 
 export interface Note {
-  /** 相对 content/ 的路径，例如 algorithms/graph/Dijkstra.md */
+  /** 相对 content/ 的路径，例如 算法/图论/Dijkstra.md */
   rel: string
   /** 网站路由，例如 /algorithms/graph/Dijkstra，文件夹首页为 /algorithms/ */
   route: string
@@ -24,8 +24,24 @@ export interface Note {
   hasH1: boolean
 }
 
+// Obsidian 使用中文目录，网站继续沿用原有网址。先匹配子目录。
+const publishedPrefixes = [
+  ['算法/图论/', 'algorithms/graph/'],
+  ['算法/动态规划/', 'algorithms/dp/'],
+  ['算法/', 'algorithms/'],
+  ['项目/', 'projects/'],
+  ['AI 编程/', 'ai-coding/'],
+] as const
+
+export function toPublishedPath(rel: string): string {
+  for (const [folder, slug] of publishedPrefixes) {
+    if (rel.startsWith(folder)) return slug + rel.slice(folder.length)
+  }
+  return rel
+}
+
 export function toRoute(rel: string): string {
-  const noExt = rel.replace(/\.md$/, '')
+  const noExt = toPublishedPath(rel).replace(/\.md$/, '')
   if (noExt === 'index') return '/'
   if (noExt.endsWith('/index')) return '/' + noExt.slice(0, -'index'.length)
   return '/' + noExt

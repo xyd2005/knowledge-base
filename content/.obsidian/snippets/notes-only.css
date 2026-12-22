@@ -1,0 +1,17 @@
+/* 左栏只保留笔记分类。以后新建的分类会自动显示。 */
+.workspace-leaf-content[data-type="file-explorer"] .nav-folder:has(> .nav-folder-title:is(
+  [data-path=".agents"],
+  [data-path=".copilot"],
+  [data-path=".obsidian"],
+  [data-path="copilot"],
+  [data-path="private"],
+  [data-path="public"],
+  [data-path="templates"]
+)) {
+  display: none !important;
+}
+
+/* 根目录单独的文件不占用侧栏，分类内的笔记、首页和子目录正常显示。 */
+.workspace-leaf-content[data-type="file-explorer"] .nav-file:has(> .nav-file-title[data-path]:not([data-path*="/"])) {
+  display: none !important;
+}

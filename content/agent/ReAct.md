@@ -4,7 +4,8 @@ tags:
   - Agent
   - 概念
 date: 2026-12-15
-review: [2026-12-15]
+review:
+  - 2026-12-15
 ---
 
 > [!abstract] 一句话
