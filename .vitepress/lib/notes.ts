@@ -20,8 +20,6 @@ export interface Note {
   draft: boolean
   order: number
   tags: string[]
-  /** 正文里是否已经写了一级标题；没写的话页面顶部自动显示 title */
-  hasH1: boolean
 }
 
 // Obsidian 使用中文目录，网站继续沿用原有网址。先匹配子目录。
@@ -85,17 +83,18 @@ export function scanNotes(): Note[] {
       }
       if (!ent.name.endsWith('.md')) continue
       const { data, content } = matter(fs.readFileSync(abs, 'utf8'))
-      // 先去掉代码块，避免把 Python 注释 "# xxx" 当成标题
-      const h1 = content.replace(/^(```|~~~)[\s\S]*?^\1/gm, '').match(/^#\s+(.+)$/m)?.[1]
+      // 普通笔记与 Obsidian 的文件名一致，目录首页保留分类名。
+      const title = ent.name === 'index.md'
+        ? String(data.title || path.basename(dir))
+        : path.basename(ent.name, '.md')
       notes.push({
         rel,
         route: toRoute(rel),
-        title: String(data.title ?? h1 ?? ent.name.replace(/\.md$/, '')),
+        title,
         summary: String(data.description ?? extractSummary(content)),
         draft: data.draft === true,
         order: typeof data.order === 'number' ? data.order : 999,
         tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
-        hasH1: Boolean(h1),
       })
     }
   }

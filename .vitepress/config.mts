@@ -8,6 +8,7 @@ import matter from 'gray-matter'
 import { scanNotes, toPublishedPath, SRC_DIR, IGNORED_DIRS, type Note } from './lib/notes'
 import { buildSidebar, buildNav } from './lib/sidebar'
 import { wikilinks } from './lib/wikilinks'
+import { noteHeadings } from './lib/note-headings'
 import { renderOgImage } from './lib/og'
 
 // ======================= 常改的设置 =======================
@@ -72,6 +73,7 @@ export default withMermaid(
       config(md) {
         md.use(callouts)
         md.use(wikilinks, notes)
+        md.use(noteHeadings, byRel)
       },
     },
 
@@ -115,12 +117,12 @@ export default withMermaid(
       },
     },
 
-    // 没写 description 的笔记，用"一句话"作为页面描述
+    // 浏览器标签页与正文、侧栏使用同一个标题，忽略旧笔记的 title 属性。
     transformPageData(pageData) {
       const note = byRel.get(pageData.filePath)
-      if (note && !pageData.frontmatter.description) pageData.description = note.summary
-      // 正文没有一级标题时，由主题在页面顶部显示 title 和标签
-      if (note && !note.hasH1 && pageData.frontmatter.layout !== 'home') pageData.frontmatter.autoTitle = true
+      if (!note) return
+      pageData.title = note.title
+      if (!pageData.frontmatter.description) pageData.description = note.summary
     },
 
     // 分享卡片的 meta 标签

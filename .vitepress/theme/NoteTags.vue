@@ -4,21 +4,12 @@ const { frontmatter } = useData()
 </script>
 
 <template>
-  <header v-if="frontmatter.autoTitle" class="page-title vp-doc">
-    <h1>{{ frontmatter.title }}</h1>
-    <div v-if="frontmatter.tags?.length" class="tags">
-      <span v-for="tag in frontmatter.tags" :key="tag" class="tag">#{{ tag }}</span>
-    </div>
-  </header>
+  <div v-if="frontmatter.tags?.length" class="tags">
+    <span v-for="tag in frontmatter.tags" :key="tag" class="tag">#{{ tag }}</span>
+  </div>
 </template>
 
 <style scoped>
-.page-title {
-  margin-bottom: 28px;
-}
-.page-title h1 {
-  margin: 0;
-}
 .tags {
   display: flex;
   flex-wrap: wrap;
