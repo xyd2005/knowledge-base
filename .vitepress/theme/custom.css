@@ -129,3 +129,91 @@ details.callout:not([open]) {
 .VPSidebarItem.level-0 > .item .text {
   font-size: 15px;
 }
+
+/* 算法笔记的两列目录。首列为行内代码格式的题号和本页标题双链。 */
+.vp-doc[class*="_algorithms_"] table:has(td:first-child:nth-last-child(2) > code + a.wikilink[href^="#"]) {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  margin: 28px 0 0;
+
+  & tr, & th, & td {
+    border: 0;
+    background: transparent;
+    padding: 11px 0;
+    line-height: 1.55;
+  }
+  & th, & td {
+    border-bottom: 1px solid var(--vp-c-divider);
+    font-size: 16px;
+  }
+  & th:first-child {
+    width: 58%;
+    font-size: 18px;
+    color: var(--vp-c-text-1);
+  }
+  & th:first-child::before {
+    content: "";
+    display: inline-block;
+    width: 3px;
+    height: .9em;
+    margin-right: 10px;
+    background: var(--vp-c-brand-1);
+    border-radius: 2px;
+    vertical-align: -.1em;
+  }
+  & th:last-child, & td:last-child {
+    text-align: right;
+    color: var(--vp-c-text-2);
+    font-size: 15px;
+  }
+  & th:last-child {
+    font-size: 14px;
+    font-weight: 400;
+  }
+  & td:first-child code {
+    display: inline-block;
+    min-width: 3.1ch;
+    margin-right: .5em;
+    padding: 0;
+    background: transparent;
+    font: 13px var(--vp-font-family-mono);
+    text-align: right;
+    color: var(--vp-c-text-2);
+  }
+  & a.wikilink {
+    text-decoration: none;
+  }
+  & a.wikilink:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  & td:first-child strong {
+    display: inline-block;
+    margin-left: .45em;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--vp-c-yellow-soft);
+    color: var(--vp-c-yellow-1);
+    font-size: 12px;
+    vertical-align: .08em;
+  }
+}
+
+@media (max-width: 575px) {
+  .vp-doc[class*="_algorithms_"] table:has(td:first-child:nth-last-child(2) > code + a.wikilink[href^="#"]) {
+    &, & thead, & tbody, & tbody tr, & td {
+      display: block;
+    }
+    & thead tr {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--vp-c-divider);
+    }
+    & tr { padding: 0; }
+    & th { border: 0; padding: 0 0 8px; }
+    & td:first-child { border: 0; padding: 11px 0 3px; }
+    & td:last-child { text-align: left; padding: 0 0 11px 38px; font-size: 14px; }
+  }
+}
